@@ -1,0 +1,1000 @@
+/* ==========================================================================
+   Advanced CSS3 Portfolio — Mobile-first, Grid + Flexbox, Theme Variables
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design tokens (light theme defaults)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Color palette */
+  --color-bg: #f8f6f3;
+  --color-bg-elevated: #ffffff;
+  --color-bg-muted: #efeae4;
+  --color-surface: #ffffff;
+  --color-text: #1a1a1f;
+  --color-text-muted: #5c5c66;
+  --color-text-inverse: #f8f6f3;
+  --color-accent: #c45d3a;
+  --color-accent-hover: #a84d30;
+  --color-accent-soft: rgba(196, 93, 58, 0.12);
+  --color-border: rgba(26, 26, 31, 0.1);
+  --color-shadow: rgba(26, 26, 31, 0.08);
+  --color-shadow-strong: rgba(26, 26, 31, 0.16);
+  --color-focus: #c45d3a;
+  --color-hero-gradient: linear-gradient(135deg, #f8f6f3 0%, #efe4dc 50%, #e8ddd4 100%);
+  --color-card-gradient: linear-gradient(145deg, #ffffff 0%, #f5f0eb 100%);
+
+  /* Typography */
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
+  --font-size-sm: clamp(0.875rem, 0.82rem + 0.3vw, 0.9375rem);
+  --font-size-base: clamp(1rem, 0.95rem + 0.35vw, 1.0625rem);
+  --font-size-lg: clamp(1.125rem, 1rem + 0.6vw, 1.25rem);
+  --font-size-xl: clamp(1.5rem, 1.2rem + 1.5vw, 2rem);
+  --font-size-2xl: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  --font-size-3xl: clamp(2.5rem, 1.8rem + 3.5vw, 4rem);
+  --line-height-tight: 1.15;
+  --line-height-normal: 1.6;
+  --letter-spacing-tight: -0.02em;
+
+  /* Spacing scale */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* Layout */
+  --content-max: 72rem;
+  --header-height: 4rem;
+  --grid-gap: var(--space-lg);
+  --section-padding-y: var(--space-3xl);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 9999px;
+
+  /* Effects */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  --backdrop-blur: blur(12px);
+  --shadow-sm: 0 1px 3px var(--color-shadow);
+  --shadow-md: 0 4px 20px var(--color-shadow);
+  --shadow-lg: 0 12px 40px var(--color-shadow-strong);
+}
+
+/* Dark theme overrides via data attribute */
+[data-theme="dark"] {
+  --color-bg: #12121a;
+  --color-bg-elevated: #1c1c28;
+  --color-bg-muted: #252532;
+  --color-surface: #1c1c28;
+  --color-text: #f0eeeb;
+  --color-text-muted: #a8a6b0;
+  --color-text-inverse: #12121a;
+  --color-accent: #e87a5a;
+  --color-accent-hover: #f09070;
+  --color-accent-soft: rgba(232, 122, 90, 0.15);
+  --color-border: rgba(240, 238, 235, 0.1);
+  --color-shadow: rgba(0, 0, 0, 0.3);
+  --color-shadow-strong: rgba(0, 0, 0, 0.5);
+  --color-hero-gradient: linear-gradient(135deg, #12121a 0%, #1a1824 50%, #221e2e 100%);
+  --color-card-gradient: linear-gradient(145deg, #1c1c28 0%, #252532 100%);
+}
+
+/* Respect system preference when no manual choice stored */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #12121a;
+    --color-bg-elevated: #1c1c28;
+    --color-bg-muted: #252532;
+    --color-surface: #1c1c28;
+    --color-text: #f0eeeb;
+    --color-text-muted: #a8a6b0;
+    --color-text-inverse: #12121a;
+    --color-accent: #e87a5a;
+    --color-accent-hover: #f09070;
+    --color-accent-soft: rgba(232, 122, 90, 0.15);
+    --color-border: rgba(240, 238, 235, 0.1);
+    --color-shadow: rgba(0, 0, 0, 0.3);
+    --color-shadow-strong: rgba(0, 0, 0, 0.5);
+    --color-hero-gradient: linear-gradient(135deg, #12121a 0%, #1a1824 50%, #221e2e 100%);
+    --color-card-gradient: linear-gradient(145deg, #1c1c28 0%, #252532 100%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & base (mobile-first)
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-md));
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition:
+    background-color var(--transition-base),
+    color var(--transition-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/* --------------------------------------------------------------------------
+   3. Page-level CSS Grid architecture
+   -------------------------------------------------------------------------- */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr;
+  min-height: 100dvh;
+}
+
+.site-main {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--space-md), 1fr)
+    [content-start] minmax(0, var(--content-max))
+    [content-end] minmax(var(--space-md), 1fr)
+    [full-end];
+  gap: 0;
+}
+
+.site-main > * {
+  grid-column: content;
+}
+
+/* Full-bleed hero background */
+.hero {
+  grid-column: full;
+  display: grid;
+  grid-template-columns:
+    minmax(var(--space-md), 1fr)
+    minmax(0, var(--content-max))
+    minmax(var(--space-md), 1fr);
+  padding: var(--space-3xl) 0 var(--section-padding-y);
+  background: var(--color-hero-gradient);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 90% 20%, var(--color-accent-soft), transparent),
+    radial-gradient(ellipse 50% 40% at 10% 80%, var(--color-accent-soft), transparent);
+  pointer-events: none;
+}
+
+.hero > * {
+  grid-column: 2;
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   4. Skip link & header (Flexbox)
+   -------------------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md);
+  z-index: 1000;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: var(--header-height);
+  padding: var(--space-sm) var(--space-md);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-base);
+}
+
+.brand__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.brand__link:hover {
+  color: var(--color-text);
+}
+
+.brand__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-md);
+}
+
+.brand__name {
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+}
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 1.25rem;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--color-text);
+  border-radius: 1px;
+  transition: transform var(--transition-base), opacity var(--transition-base);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Primary navigation — collapsed on mobile */
+.primary-nav {
+  flex-basis: 100%;
+  order: 4;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-base);
+}
+
+.primary-nav.is-open {
+  max-height: 16rem;
+}
+
+.primary-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md) 0;
+}
+
+.primary-nav__list a {
+  display: block;
+  padding: var(--space-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.primary-nav__list a:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  transform: scale(1.05);
+  border-color: var(--color-accent);
+}
+
+.theme-toggle__icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+[data-theme="light"] .theme-toggle__icon--sun,
+[data-theme="dark"] .theme-toggle__icon--moon {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. Hero section — Grid + Flexbox
+   -------------------------------------------------------------------------- */
+.hero {
+  grid-template-rows: auto;
+  align-items: center;
+  gap: var(--space-2xl);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.hero__eyebrow {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-3xl);
+  font-weight: 400;
+  font-style: normal;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.hero__lead {
+  margin: 0;
+  max-width: 38ch;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.hero__visual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.hero__card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  min-height: 7rem;
+  background: var(--color-card-gradient);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.hero__card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero__card--accent {
+  background: var(--color-accent);
+  border-color: transparent;
+  color: var(--color-text-inverse);
+}
+
+.hero__card--accent .hero__stat-label {
+  color: color-mix(in srgb, var(--color-text-inverse) 80%, transparent);
+}
+
+.hero__stat-label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.hero__stat-value {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-2xl);
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. Buttons (Flexbox)
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-xl);
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+  border-color: var(--color-accent);
+}
+
+.btn--primary:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-text-inverse);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn--full {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   7. Sections — shared styles
+   -------------------------------------------------------------------------- */
+.section {
+  padding-block: var(--section-padding-y);
+}
+
+.section__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-2xl);
+}
+
+.section__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--font-size-2xl);
+  font-weight: 400;
+}
+
+.section__subtitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. About — CSS Grid two-column (tablet+)
+   -------------------------------------------------------------------------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.about__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.about__text p {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.about__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.about__avatar {
+  width: min(100%, 16rem);
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(135deg, var(--color-accent-soft), var(--color-bg-muted)),
+    var(--color-bg-muted);
+  border: 3px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+}
+
+.about__caption {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   9. Skills — responsive CSS Grid
+   -------------------------------------------------------------------------- */
+.skills__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base),
+    border-color var(--transition-base);
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-accent);
+}
+
+.skill-card__icon {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.skill-card__title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.skill-card__desc {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   10. Projects — complex 2D CSS Grid (bento layout on desktop)
+   -------------------------------------------------------------------------- */
+.projects__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gap);
+}
+
+.project-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project-card article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  height: 100%;
+  padding: var(--space-xl);
+}
+
+.project-card__tag {
+  align-self: flex-start;
+  padding: var(--space-2xs) var(--space-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-full);
+}
+
+.project-card__title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.project-card__desc {
+  margin: 0;
+  flex-grow: 1;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.project-card__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.project-card__stack li {
+  padding: var(--space-2xs) var(--space-sm);
+  font-size: var(--font-size-xs);
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+}
+
+.project-card__link {
+  font-weight: 500;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.project-card__link:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   11. Contact — Grid + Flexbox form
+   -------------------------------------------------------------------------- */
+.contact__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+}
+
+.contact__info {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact__info p {
+  margin: 0;
+}
+
+.contact__form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.form-group label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-md);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
+   MOBILE-FIRST MEDIA QUERIES
+   Breakpoints: 640px (sm), 768px (md/tablet), 1024px (lg/desktop)
+   ========================================================================== */
+
+/* Small tablets & large phones */
+@media (min-width: 40rem) {
+  .skills__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero__visual {
+    max-width: 24rem;
+  }
+}
+
+/* Tablet */
+@media (min-width: 48rem) {
+  :root {
+    --section-padding-y: var(--space-4xl);
+    --header-height: 4.5rem;
+  }
+
+  .site-header {
+    flex-wrap: nowrap;
+    padding-inline: var(--space-xl);
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .primary-nav {
+    flex-basis: auto;
+    order: 0;
+    max-height: none;
+    overflow: visible;
+    margin-inline: auto;
+  }
+
+  .primary-nav__list {
+    flex-direction: row;
+    gap: var(--space-xs);
+    padding: 0;
+  }
+
+  .brand__name {
+    font-size: var(--font-size-base);
+  }
+
+  .hero {
+    grid-template-columns:
+      minmax(var(--space-xl), 1fr)
+      1.2fr 0.8fr
+      minmax(var(--space-xl), 1fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .hero__content {
+    grid-column: 2;
+  }
+
+  .hero__visual {
+    grid-column: 3;
+    max-width: none;
+  }
+
+  .about__grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: var(--space-2xl);
+  }
+
+  .about__figure {
+    align-items: flex-end;
+  }
+
+  .contact__form {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-group--full {
+    grid-column: 1 / -1;
+  }
+
+  .contact__layout {
+    grid-template-columns: 1fr 1.5fr;
+    align-items: start;
+  }
+}
+
+/* Desktop — complex project bento grid */
+@media (min-width: 64rem) {
+  .site-header {
+    padding-inline: max(var(--space-md), calc((100% - var(--content-max)) / 2));
+  }
+
+  .skills__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .projects__grid {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, minmax(12rem, auto));
+    grid-auto-flow: dense;
+  }
+
+  .project-card--featured {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .project-card--featured article {
+    padding: var(--space-2xl);
+  }
+
+  .project-card--featured .project-card__title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .project-card--wide {
+    grid-column: span 2;
+  }
+
+  .hero__title {
+    max-width: 14ch;
+  }
+}
+
+/* Large desktop refinements */
+@media (min-width: 80rem) {
+  :root {
+    --grid-gap: var(--space-xl);
+  }
+
+  .hero {
+    grid-template-columns:
+      minmax(var(--space-xl), 1fr)
+      1.4fr 1fr
+      minmax(var(--space-xl), 1fr);
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
